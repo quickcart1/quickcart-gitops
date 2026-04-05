@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: user-db
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"  # Wave 1: DBs deploy first
+spec:
+  project: quickcart-team
+  source:
+    repoURL: https://github.com/quickcart1/quickcart-helm-charts.git
+    targetRevision: main
+    path: charts/db/user-db
+    helm:
+      valueFiles:
+        - ../../environments/dev/user-db.yml
+  destination:
+    server: https://192.168.2.2:16443
+    namespace: quickcart-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

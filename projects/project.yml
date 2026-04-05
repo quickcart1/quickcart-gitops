@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1 # API version for ArgoCD Projects
+kind: AppProject               # Kind is always AppProject for Projects
+metadata:
+  name: quickcart-team          # Name of the Project (unique within ArgoCD)
+  namespace: argocd            # Must always be created in ArgoCD's namespace
+spec:
+  description: Project for quickcart team apps   # Optional description
+  sourceRepos:                 # Which Git repos are allowed for this Project
+    - https://github.com/quickcart1/quickcart-helm-charts.git
+    - https://github.com/quickcart1/quickcart-gitops.git
+  destinations:                # Which clusters/namespaces apps in this Project can target
+    - namespace: quickcart-dev
+      server: https://192.168.2.2:16443 # Target cluster server url
+  clusterResourceWhitelist:    # Which cluster-wide resources are allowed (e.g., CRDs)
+    - group: "*"               # '*' means allow all groups
+      kind: "*"                # '*' means allow all kinds
+  namespaceResourceWhitelist:  # Which namespace-level resources are allowed
+    - group: "*"               # Here also allowing everything
+      kind: "*"
+  roles:                       # Define roles for RBAC within this Project
+    - name: quickcart-admins    # Role name  
+      description: Admins for quickcart team
+      policies:                # Policies associated with this role
+        # syntax: - p, proj:<project-name>:<role-name>, applications, <action>, <project>/<app-name>, permission(allow|deny)
+        - p, proj:quickcart-team:quickcart-admins, applications, *, quickcart-team/*, allow  # Full access to all apps in this Project, Here p = policy, proj = project, applications = resource, * = action (all actions), frontend-team/* = resource name pattern, allow = effect (allow or deny)
