@@ -13,7 +13,7 @@ spec:
     path: charts/db/cart-db
     helm:
       valueFiles:
-        - ../../environments/dev/cart-db.yml
+        - ../../../environments/dev/cart-db.yml
   destination:
     server: https://192.168.2.2:16443
     namespace: quickcart-dev
