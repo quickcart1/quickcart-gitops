@@ -7,77 +7,77 @@ spec:
   generators:
     - list:
         elements:
-          - name: cart-db
-            path: charts/db/cart-db
-            values: ../../../environments/dev/cart-db.yml
-            syncWave: "1"
-          - name: inventory-db
-            path: charts/db/inventory-db
-            values: ../../../environments/dev/inventory-db.yml
-            syncWave: "1"
-          - name: order-db
-            path: charts/db/order-db
-            values: ../../../environments/dev/order-db.yml
-            syncWave: "1"
-          - name: payment-db
-            path: charts/db/payment-db
-            values: ../../../environments/dev/payment-db.yml
-            syncWave: "1"
-          - name: product-db
-            path: charts/db/product-db
-            values: ../../../environments/dev/product-db.yml
-            syncWave: "1"
-          - name: user-db
-            path: charts/db/user-db
-            values: ../../../environments/dev/user-db.yml
-            syncWave: "1"
-          - name: cart-service
-            path: charts/cart-service
-            values: ../../environments/dev/cart-service.yml
-            syncWave: "2"
-          - name: inventory-service
-            path: charts/inventory-service
-            values: ../../environments/dev/inventory-service.yml
-            syncWave: "2"
-          - name: order-service
-            path: charts/order-service
-            values: ../../environments/dev/order-service.yml
-            syncWave: "2"
-          - name: payment-service
-            path: charts/payment-service
-            values: ../../environments/dev/payment-service.yml
-            syncWave: "2"
-          - name: product-service
-            path: charts/product-service
-            values: ../../environments/dev/product-service.yml
-            syncWave: "2"
-          - name: user-service
-            path: charts/user-service
-            values: ../../environments/dev/user-service.yml
-            syncWave: "2"
-          - name: frontend
-            path: charts/frontend
-            values: ../../environments/dev/frontend.yml
-            syncWave: "3"
-          - name: api-gateway
-            path: charts/api-gateway
-            values: ../../environments/dev/api-gateway.yml
-            syncWave: "3"
+          - appName: cart-db
+            chartPath: charts/db/cart-db
+            valuesFile: ../../../environments/dev/cart-db.yml
+            wavePriority: "1"
+          - appName: inventory-db
+            chartPath: charts/db/inventory-db
+            valuesFile: ../../../environments/dev/inventory-db.yml
+            wavePriority: "1"
+          - appName: order-db
+            chartPath: charts/db/order-db
+            valuesFile: ../../../environments/dev/order-db.yml
+            wavePriority: "1"
+          - appName: payment-db
+            chartPath: charts/db/payment-db
+            valuesFile: ../../../environments/dev/payment-db.yml
+            wavePriority: "1"
+          - appName: product-db
+            chartPath: charts/db/product-db
+            valuesFile: ../../../environments/dev/product-db.yml
+            wavePriority: "1"
+          - appName: user-db
+            chartPath: charts/db/user-db
+            valuesFile: ../../../environments/dev/user-db.yml
+            wavePriority: "1"
+          - appName: cart-service
+            chartPath: charts/cart-service
+            valuesFile: ../../environments/dev/cart-service.yml
+            wavePriority: "2"
+          - appName: inventory-service
+            chartPath: charts/inventory-service
+            valuesFile: ../../environments/dev/inventory-service.yml
+            wavePriority: "2"
+          - appName: order-service
+            chartPath: charts/order-service
+            valuesFile: ../../environments/dev/order-service.yml
+            wavePriority: "2"
+          - appName: payment-service
+            chartPath: charts/payment-service
+            valuesFile: ../../environments/dev/payment-service.yml
+            wavePriority: "2"
+          - appName: product-service
+            chartPath: charts/product-service
+            valuesFile: ../../environments/dev/product-service.yml
+            wavePriority: "2"
+          - appName: user-service
+            chartPath: charts/user-service
+            valuesFile: ../../environments/dev/user-service.yml
+            wavePriority: "2"
+          - appName: frontend
+            chartPath: charts/frontend
+            valuesFile: ../../environments/dev/frontend.yml
+            wavePriority: "3"
+          - appName: api-gateway
+            chartPath: charts/api-gateway
+            valuesFile: ../../environments/dev/api-gateway.yml
+            wavePriority: "3"
   template:
     metadata:
-      name: '{{name}}'
+      name: '{{appName}}'
       namespace: argocd
       annotations:
-        argocd.argoproj.io/sync-wave: '{{syncWave}}'
+        argocd.argoproj.io/sync-wave: '{{wavePriority}}'
     spec:
       project: quickcart-team
       source:
         repoURL: https://github.com/quickcart1/quickcart-helm-charts.git
         targetRevision: main
-        path: '{{path}}'
+        path: '{{chartPath}}'
         helm:
           valueFiles:
-            - '{{values}}'
+            - '{{valuesFile}}'
       destination:
         server: https://192.168.2.3:16443
         namespace: quickcart-dev
