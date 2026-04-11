@@ -1,0 +1,89 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: quickcart-apps
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: cart-db
+            path: charts/db/cart-db
+            values: ../../../environments/dev/cart-db.yml
+            syncWave: "1"
+          - name: inventory-db
+            path: charts/db/inventory-db
+            values: ../../../environments/dev/inventory-db.yml
+            syncWave: "1"
+          - name: order-db
+            path: charts/db/order-db
+            values: ../../../environments/dev/order-db.yml
+            syncWave: "1"
+          - name: payment-db
+            path: charts/db/payment-db
+            values: ../../../environments/dev/payment-db.yml
+            syncWave: "1"
+          - name: product-db
+            path: charts/db/product-db
+            values: ../../../environments/dev/product-db.yml
+            syncWave: "1"
+          - name: user-db
+            path: charts/db/user-db
+            values: ../../../environments/dev/user-db.yml
+            syncWave: "1"
+          - name: cart-service
+            path: charts/cart-service
+            values: ../../environments/dev/cart-service.yml
+            syncWave: "2"
+          - name: inventory-service
+            path: charts/inventory-service
+            values: ../../environments/dev/inventory-service.yml
+            syncWave: "2"
+          - name: order-service
+            path: charts/order-service
+            values: ../../environments/dev/order-service.yml
+            syncWave: "2"
+          - name: payment-service
+            path: charts/payment-service
+            values: ../../environments/dev/payment-service.yml
+            syncWave: "2"
+          - name: product-service
+            path: charts/product-service
+            values: ../../environments/dev/product-service.yml
+            syncWave: "2"
+          - name: user-service
+            path: charts/user-service
+            values: ../../environments/dev/user-service.yml
+            syncWave: "2"
+          - name: frontend
+            path: charts/frontend
+            values: ../../environments/dev/frontend.yml
+            syncWave: "3"
+          - name: api-gateway
+            path: charts/api-gateway
+            values: ../../environments/dev/api-gateway.yml
+            syncWave: "3"
+  template:
+    metadata:
+      name: '{{name}}'
+      namespace: argocd
+      annotations:
+        argocd.argoproj.io/sync-wave: '{{syncWave}}'
+    spec:
+      project: quickcart-team
+      source:
+        repoURL: https://github.com/quickcart1/quickcart-helm-charts.git
+        targetRevision: main
+        path: '{{path}}'
+        helm:
+          valueFiles:
+            - '{{values}}'
+      destination:
+        server: https://192.168.2.3:16443
+        namespace: quickcart-dev
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
