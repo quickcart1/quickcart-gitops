@@ -10,7 +10,7 @@ spec:
     targetRevision: main
     path: apps                                                    # Folder with all ArgoCD Application YAMLs
   destination:
-    server: https://192.168.2.2:16443
+    server: https://192.168.2.3:16443
     namespace: argocd                                             # Applications (CRDs) must live in argocd namespace
   syncPolicy:
     automated:

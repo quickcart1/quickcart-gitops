@@ -10,7 +10,7 @@ spec:
     - https://github.com/quickcart1/quickcart-gitops.git
   destinations:                # Which clusters/namespaces apps in this Project can target
     - namespace: quickcart-dev
-      server: https://192.168.2.2:16443 # Target cluster server url
+      server: https://192.168.2.3:16443 # Target cluster server url
   clusterResourceWhitelist:    # Which cluster-wide resources are allowed (e.g., CRDs)
     - group: "*"               # '*' means allow all groups
       kind: "*"                # '*' means allow all kinds
